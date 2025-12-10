@@ -1,20 +1,12 @@
-%global commit0 0558d54cdbc563706d44671ba7d846fc12b96485
-%global date 20250324
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global tag %{version}
-
 Name:           egl-x11
-Version:        1.0.4%{!?tag:~%{date}git%{shortcommit0}}
+Version:        1.0.4
 Release:        1%{?dist}
 Summary:        NVIDIA XLib and XCB EGL Platform Library
 License:        Apache-2.0
 URL:            https://github.com/NVIDIA/egl-x11
 
-%if 0%{?tag:1}
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-%else
-Source0:        %{url}/archive/%{commit0}.tar.gz#/%{name}-%{shortcommit0}.tar.gz
-%endif
+
 # Allow building with an older meson:
 Patch0:         egl-x11-meson-0.58.patch
 
@@ -39,11 +31,7 @@ This is an EGL platform library for the NVIDIA driver to support XWayland via
 xlib (using EGL_KHR_platform_x11) or xcb (using EGL_EXT_platform_xcb).
 
 %prep
-%if 0%{?tag:1}
 %autosetup -p1
-%else
-%autosetup -p1 -n %{name}-%{commit0}
-%endif
 
 %build
 %meson \
@@ -96,18 +84,3 @@ rm -fv %{buildroot}%{_libdir}/*.so
 
 * Thu Dec 12 2024 Simone Caronni <negativo17@gmail.com> - 1.0.0-4
 - Update to final 1.0.0 (no change).
-
-* Mon Nov 25 2024 Simone Caronni <negativo17@gmail.com> - 1.0.0^20241120gitc616565-3
-- Update to latest snapshot.
-
-* Mon Nov 18 2024 Simone Caronni <negativo17@gmail.com> - 1.0.0^20241113git6092c1f-2
-- Update to latest snapshot.
-
-* Wed Sep 18 2024 Simone Caronni <negativo17@gmail.com> - 1.0.0^20240916gitf13be94-1
-- Update to latest snapshot.
-
-* Thu Sep 12 2024 Simone Caronni <negativo17@gmail.com> - 0.1^20240910git4b333d9-1
-- Update to latest packaging guidelines for snapshots.
-
-* Wed Sep 04 2024 Simone Caronni <negativo17@gmail.com> - 0.1-1.20240828git2be2296
-- First build.
