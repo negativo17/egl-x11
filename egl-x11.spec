@@ -4,7 +4,7 @@
 %global tag %{version}
 
 Name:           egl-x11
-Version:        1.0.3%{!?tag:~%{date}git%{shortcommit0}}
+Version:        1.0.4%{!?tag:~%{date}git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        NVIDIA XLib and XCB EGL Platform Library
 License:        Apache-2.0
@@ -67,6 +67,9 @@ rm -fv %{buildroot}%{_libdir}/*.so
 %{_datadir}/egl/egl_external_platform.d/20_nvidia_xlib.json
 
 %changelog
+* Wed Dec 10 2025 Simone Caronni <negativo17@gmail.com> - 1.0.4-1
+- Update to 1.0.4.
+
 * Thu Aug 14 2025 Simone Caronni <negativo17@gmail.com> - 1.0.3-1
 - Update to 1.0.3.
 
