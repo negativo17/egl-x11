@@ -1,0 +1,17 @@
+diff -Naur egl-x11-1.0.7.old/src/x11/x11-window.c egl-x11-1.0.7/src/x11/x11-window.c
+--- egl-x11-1.0.7.old/src/x11/x11-window.c	2026-10-29 12:55:08.000000000 +0100
++++ egl-x11-1.0.7/src/x11/x11-window.c	2026-12-14 22:25:21.584053784 +0100
+@@ -36,6 +36,13 @@
+ #include <xcb/xproto.h>
+ #include <xcb/present.h>
+ 
++#ifndef XCB_PRESENT_OPTION_ASYNC_MAY_TEAR
++#define XCB_PRESENT_OPTION_ASYNC_MAY_TEAR 16
++#endif
++#ifndef XCB_PRESENT_CAPABILITY_ASYNC_MAY_TEAR
++#define XCB_PRESENT_CAPABILITY_ASYNC_MAY_TEAR 8
++#endif
++
+ #include <xf86drm.h>
+ 
+ #include "x11-platform.h"

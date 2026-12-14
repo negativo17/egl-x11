@@ -1,6 +1,6 @@
 Name:           egl-x11
 Version:        1.0.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NVIDIA XLib and XCB EGL Platform Library
 License:        Apache-2.0
 URL:            https://github.com/NVIDIA/egl-x11
@@ -9,6 +9,8 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # Allow building with an older meson:
 Patch0:         egl-x11-meson-0.58.patch
+# Present 1.4 definitions missing from libxcb < 1.16:
+Patch1:         egl-x11-present-async-may-tear.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -55,6 +57,9 @@ rm -fv %{buildroot}%{_libdir}/*.so
 %{_datadir}/egl/egl_external_platform.d/20_nvidia_xlib.json
 
 %changelog
+* Mon Dec 14 2026 Simone Caronni <negativo17@gmail.com> - 1.0.7-2
+- Fix build with libxcb < 1.16.
+
 * Mon Dec 14 2026 Simone Caronni <negativo17@gmail.com> - 1.0.7-1
 - Update to 1.0.7.
 
